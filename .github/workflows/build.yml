@@ -23,6 +23,7 @@ jobs:
           npm i @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
           npx cap init "Ben Kimim" com.benkimim.app --web-dir www
           npx cap add android
+          sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' android/app/src/main/AndroidManifest.xml
           npx cap sync android
       - name: Derle
         working-directory: android
